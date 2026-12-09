@@ -107,14 +107,26 @@ pip install -r requirements-voice.txt     # 可选：语音合成
 python3 config-panel/server.py
 ```
 
-默认只监听 `127.0.0.1:6180`。首次启动会自动生成管理密码并打印一次：
+默认只监听 `127.0.0.1:6180`。
+
+**初始密码怎么拿。** 首次启动会生成随机密码，同时输出到两个地方：
 
 ```
 管理密码已初始化：xxxxxxxxxxxx
+密码同时写入 /path/to/JJ-fate/.panel-initial-password（首次登录后自动删除）。
 Jingjing panel listening on 127.0.0.1:6180
 ```
 
-登录后请尽快修改。也可以用 `PANEL_PASSWORD` 指定初始密码。
+| 场景 | 获取方式 |
+|---|---|
+| 前台直接运行 | 终端里直接就是那行「管理密码已初始化」 |
+| 用 systemd 起服务 | `journalctl --user -u jingjing-config-panel \| grep 管理密码` |
+| 事后才想起来 | `cat .panel-initial-password`（权限 600，首次登录成功即删除） |
+| 想自己指定 | 启动前设 `PANEL_PASSWORD=你的密码`，跳过随机生成 |
+
+登录后在「总览」页最下方可修改密码（需要输入当前密码，新密码至少 8 位）。
+忘记密码时删掉 `.panel-auth.json` 重启，会重新生成一个并再次落到
+`.panel-initial-password`。
 
 要从局域网访问，把 `PANEL_HOST` 设成本机地址（不是 `0.0.0.0`），
 该地址会自动加入允许的 Host 列表：

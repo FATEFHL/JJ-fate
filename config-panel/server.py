@@ -42,6 +42,8 @@ LOCK = threading.RLock()
 SESSIONS = {}
 ATTEMPTS = {}
 AUTH = ROOT/'.panel-auth.json'
+# Plaintext of the generated password, kept only until the first login.
+INITIAL_PASSWORD = ROOT/'.panel-initial-password'
 # 公网隧道入口：cloudflared 会把 Host 重写回局域网地址，但浏览器的 Origin 仍是公网域名。
 PUBLIC_ORIGINS = tuple(o.strip() for o in os.environ.get(
     'PANEL_PUBLIC_ORIGINS', '').split(',') if o.strip())
@@ -486,6 +488,7 @@ class Handler(BaseHTTPRequestHandler):
                     ATTEMPTS[ip]=[]
                     for token in list(SESSIONS):
                         if SESSIONS[token]['expires']<time.time(): del SESSIONS[token]
+                    INITIAL_PASSWORD.unlink(missing_ok=True)
                     token=secrets.token_urlsafe(32)
                     SESSIONS[token]={'csrf':secrets.token_urlsafe(32),'expires':time.time()+43200}
                 return self.respond(200,{'ok':True},headers={'Set-Cookie':'jj_session='+token+'; HttpOnly; SameSite=Strict; Path=/; Max-Age=43200'})
@@ -502,6 +505,25 @@ class Handler(BaseHTTPRequestHandler):
             if path=='/api/scope-catalog/refresh':
                 return self.respond(200,scope_catalog(ROOT,refresh=True))
             if path=='/api/save': return self.respond(200,commit(body))
+            if path=='/api/password':
+                current=body.get('current','')
+                replacement=body.get('next','')
+                assert_that(isinstance(current,str) and isinstance(replacement,str),'密码格式错误')
+                assert_that(8<=len(replacement)<=1024,'新密码至少 8 位')
+                cfg=json.loads(AUTH.read_text(encoding='utf-8'))
+                verify=hashlib.scrypt(current.encode(),salt=bytes.fromhex(cfg['salt']),
+                                      n=16384,r=8,p=1).hex()
+                if not hmac.compare_digest(verify,cfg['hash']):
+                    return self.respond(403,{'error':'当前密码不正确'})
+                salt=secrets.token_bytes(16)
+                hashed=hashlib.scrypt(replacement.encode(),salt=salt,n=16384,r=8,p=1).hex()
+                with LOCK:
+                    temp=AUTH.with_name(AUTH.name+'.tmp')
+                    temp.write_text(json.dumps({'salt':salt.hex(),'hash':hashed}),encoding='utf-8')
+                    temp.chmod(0o600)
+                    temp.replace(AUTH)
+                    INITIAL_PASSWORD.unlink(missing_ok=True)
+                return self.respond(200,{'ok':True})
             if path=='/api/logout':
                 session['expires']=0
                 return self.respond(200,{'ok':True},headers={'Set-Cookie':'jj_session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0'})
@@ -528,8 +550,13 @@ def ensure_auth():
     temp.write_text(json.dumps({'salt': salt.hex(), 'hash': hashed}), encoding='utf-8')
     temp.chmod(0o600)
     temp.replace(AUTH)
+    hint = INITIAL_PASSWORD.with_name(INITIAL_PASSWORD.name + '.tmp')
+    hint.write_text(password + '\n', encoding='utf-8')
+    hint.chmod(0o600)
+    hint.replace(INITIAL_PASSWORD)
     print(f'管理密码已初始化：{password}', flush=True)
-    print('登录后请及时修改；删除 .panel-auth.json 可重新初始化。', flush=True)
+    print(f'密码同时写入 {INITIAL_PASSWORD}（首次登录后自动删除）。', flush=True)
+    print('登录后可在「总览」页修改密码。', flush=True)
 
 
 if __name__=='__main__':
