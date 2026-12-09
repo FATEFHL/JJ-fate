@@ -1,0 +1,7 @@
+{
+  "enabled": true,
+  "privateIds": [],
+  "groupIds": [],
+  "randomProbability": 0.15,
+  "randomCooldownSeconds": 120
+}

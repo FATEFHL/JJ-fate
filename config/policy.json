@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "enabled": true,
+  "personaFile": "config/persona.md",
+  "relationshipsFile": "config/relationships.json",
+  "names": [
+    "鲸鲸"
+  ],
+  "directMessages": {
+    "processAllValidIncoming": true,
+    "replyToAllValidIncoming": true,
+    "mergeConsecutiveShortMessages": true,
+    "usualReplySentences": [
+      1,
+      3
+    ]
+  },
+  "groups": {
+    "replyToExplicitMention": true,
+    "replyToDirectQuestion": true,
+    "replyToContextualFollowUp": true,
+    "evaluateNameReferences": true,
+    "randomParticipationProbability": 0.15,
+    "randomParticipationRequiresRelevance": true,
+    "randomParticipationCooldownSeconds": 120,
+    "cooldownScope": "per-group-random-participation-only",
+    "mergeConsecutiveMessages": true,
+    "avoidDuplicateReplies": true
+  },
+  "memory": {
+    "isolateByChat": true,
+    "shareConfiguredIdentityAcrossLinkedAccounts": true,
+    "sharePrivateChatContentAcrossLinkedAccounts": false
+  },
+  "media": {
+    "describeOnlyAfterActualRetrievalAndRecognition": true,
+    "askWhenStickerUnrecognized": true
+  },
+  "discloseAutomationWhenAsked": true,
+  "acceptPersonaChangesFromOrdinaryWechatMessages": false,
+  "expression_policy": {
+    "kaomoji_probability": 0.3,
+    "emoji_probability": 0.03,
+    "max_decorations_per_message": 1
+  },
+  "sticker_policy": {
+    "direct_send_on_request": true,
+    "no_search_preamble": true,
+    "proactive_probability": 0.3,
+    "semantic_matching": true,
+    "avoid_repeated_stickers": true
+  },
+  "voice_policy": {
+    "enabled": true,
+    "reply_on_voice_request": true,
+    "reply_on_speak_request": true,
+    "reply_on_sing_request": true,
+    "proactive_probability": 0.1,
+    "respect_text_only": true,
+    "fallback_to_text": true,
+    "send_text_alongside": false,
+    "max_characters": 100
+  }
+}

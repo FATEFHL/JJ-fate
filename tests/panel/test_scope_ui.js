@@ -1,0 +1,21 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const code=fs.readFileSync(__dirname+'/../../config-panel/scope_ui.js','utf8');
+(async()=>{
+ const draft={scope:{privateIds:['bound','manual-id'],groupIds:['old@chatroom']},relationships:{people:[{id:'bound',nickname:'已绑定'}]}};
+ const original=structuredClone(draft);let fulfill,reject;
+ const sandbox={draft,groupNames:{'old@chatroom':'旧群'},current:'scope',render(){},toast(){},api(){return new Promise((res,rej)=>{fulfill=res;reject=rej;});}};
+ vm.createContext(sandbox);vm.runInContext(code,sandbox);
+ const pending=vm.runInContext('fetchScopeCatalog(true)',sandbox);
+ draft.scope.privateIds.push('unsaved-choice');
+ fulfill({contacts:[{id:'new',displayName:'新联系人'},{id:'bound',displayName:'微信备注'}],groups:[{id:'new@chatroom',displayName:'新群'}],warnings:[],partial:false});
+ await pending;
+ assert.deepEqual(draft.scope.privateIds,['bound','manual-id','unsaved-choice']);assert.deepEqual(draft.scope.groupIds,original.scope.groupIds);
+ let choices=vm.runInContext('scopeChoices("privateIds")',sandbox);
+ assert.deepEqual(Array.from(choices,x=>x.id).sort(),['bound','manual-id','new','unsaved-choice'].sort());
+ const failed=vm.runInContext('fetchScopeCatalog(true)',sandbox);reject(Error('刷新失败'));await failed;
+ choices=vm.runInContext('scopeChoices("privateIds")',sandbox);
+ assert(choices.some(x=>x.id==='new'));assert.deepEqual(draft.scope.privateIds,['bound','manual-id','unsaved-choice']);
+ assert.equal(vm.runInContext('scopeCatalog.loading',sandbox),false);
+ console.log('PASS: refresh preserves in-flight draft edits, prior choices, selected unknown IDs, bound contacts and previous results on failure. No UI save or live requests.');
+})().catch(error=>{console.error(error);process.exitCode=1;});

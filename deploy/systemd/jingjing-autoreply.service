@@ -1,0 +1,16 @@
+[Unit]
+Description=JJ-fate WeChat auto reply
+After=default.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/JJ-fate
+ExecStart=/usr/bin/python3 %h/JJ-fate/wechat_autoreply.py
+Restart=on-failure
+RestartSec=10
+UMask=0077
+MemoryMax=512M
+CPUQuota=100%
+
+[Install]
+WantedBy=default.target

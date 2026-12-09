@@ -1,0 +1,22 @@
+[Unit]
+Description=JJ-fate configuration panel
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/JJ-fate
+# 默认只监听本机。要从局域网访问，把 PANEL_HOST 改成本机局域网地址，
+# 例如 PANEL_HOST=192.168.1.10；该地址会自动加入允许的 Host 列表。
+Environment=PANEL_HOST=127.0.0.1
+Environment=PANEL_PORT=6180
+ExecStart=/usr/bin/python3 %h/JJ-fate/config-panel/server.py
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+MemoryMax=384M
+CPUQuota=75%
+
+[Install]
+WantedBy=default.target

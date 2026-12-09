@@ -1,0 +1,81 @@
+# ============================================================
+# 凭据 —— 绝不提交
+# ============================================================
+secrets/
+.env
+.env.local
+.magpie-api-key
+.native-api-token
+.panel-auth.json
+.panel-*-key
+*.pem
+*.key
+*.p12
+
+# ============================================================
+# 运行期数据
+# ============================================================
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
+*.db
+*.lock
+*.log
+logs/
+backups/
+archive/
+.research/
+.scope-catalog.json
+.sticker-cleanup-stage/
+
+# 媒体产物：只在本地生成，不进仓库
+bot-media/
+bot-voice/
+inbound-voice/
+creative-images/
+image-generation-jobs/
+image-cache-stage/
+image-fix-stage/
+*.mp3
+*.wav
+*.amr
+*.silk
+
+# 素材库：保留模板与占位图，其余是本地上传内容
+media-library/*
+!media-library/catalog.json
+!media-library/hug.png
+!media-library/fainted.jpg
+
+# ============================================================
+# 依赖与模型
+# ============================================================
+.inbound-venv/
+.voice-venv/
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.so
+.pytest_cache/
+asr-model-small/
+wx-native
+*.onnx
+*.pt
+*.pth
+*.gguf
+
+# ============================================================
+# 部署期本地覆盖
+# ============================================================
+# 这些文件带默认值随仓库分发；改过之后按需在本地保留。
+# 如果不希望提交自己的聊天白名单与群 ID，取消下面两行的注释。
+# autoreply-config.json
+# config/relationships.json
+
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*~

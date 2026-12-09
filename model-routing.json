@@ -1,0 +1,15 @@
+{
+  "baseUrl": "https://api.openai.com/v1",
+  "apiKeyEnv": "",
+  "apiKeyFile": ".magpie-api-key",
+  "chatModel": "gpt-4o-mini",
+  "visionModel": "gpt-4o-mini",
+  "fallbackVisionModel": "gpt-4o-mini",
+  "timeoutSeconds": 90,
+  "automaticWechatRepliesEnabled": true,
+  "routes": {},
+  "imageRecognitionTimeoutSeconds": {
+    "sticker": 10,
+    "image": 30
+  }
+}

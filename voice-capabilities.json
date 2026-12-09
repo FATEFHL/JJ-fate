@@ -1,0 +1,14 @@
+{
+  "ttsVerified": false,
+  "nativeSendVerified": false,
+  "provider": "edge-tts",
+  "voice": "zh-CN-XiaoyiNeural",
+  "durationMs": 0,
+  "serverMessageId": "",
+  "nativeMessageType": 34,
+  "singing": false,
+  "voiceRecognition": false,
+  "verifiedDate": "2000-01-01",
+  "recognitionProvider": "faster-whisper-small-cpu-int8-zh",
+  "recognitionMaxSeconds": 120
+}

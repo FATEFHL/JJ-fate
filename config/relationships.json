@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "accountId": "",
+  "personaName": "鲸鲸",
+  "updatedDate": "2000-01-01",
+  "enabled": true,
+  "rules": [
+    "称呼必须由本人确认后才写入，不能从对话里自动推断",
+    "同一个人可以有多个微信账号，填写相同的人物编号"
+  ],
+  "people": []
+}

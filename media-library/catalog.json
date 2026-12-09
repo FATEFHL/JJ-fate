@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "automaticProbability": 0.3,
+  "chatCooldownSeconds": 300,
+  "globalCooldownSeconds": 30,
+  "items": [
+    {
+      "id": "hug",
+      "file": "hug.png",
+      "description": "占位参考图，启用表情生成前请替换为实际角色参考图",
+      "tags": [
+        "参考图"
+      ]
+    }
+  ]
+}

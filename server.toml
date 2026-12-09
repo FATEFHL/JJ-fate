@@ -1,0 +1,5 @@
+# 微信协议客户端配置。listen 保持回环地址，daemon 只对内网提供接口。
+schemaVersion = 1
+listen = "127.0.0.1:6174"
+dataDir = "/var/lib/agent-wechat"
+tokenFile = "/run/secrets/wechat-api-token"

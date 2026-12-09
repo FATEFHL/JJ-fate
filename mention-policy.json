@@ -1,0 +1,7 @@
+{
+  "enabled": false,
+  "selfAccountId": "",
+  "contextSeconds": 600,
+  "maxMembersPerReply": 3,
+  "automaticDirectedQuestions": true
+}

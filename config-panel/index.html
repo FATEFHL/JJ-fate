@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>鲸鲸 · 配置工作台</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<section id="login" class="login" hidden><form id="login-form" class="login-card"><div class="brand-mark">鲸</div><p class="eyebrow">JINGJING / LOCAL CONSOLE</p><h1>鲸鲸配置工作台</h1><p class="muted">在你的局域网里，照顾好鲸鲸的每一个设定。</p><label>管理密码<input id="password" type="password" autocomplete="current-password" required></label><button class="primary" type="submit">进入工作台 <span>→</span></button><p id="login-error" class="error" role="alert"></p><small>配置和素材保存在小主机，未确认的修改不会写入。</small></form></section>
+<div id="workspace" class="workspace" hidden>
+<aside><a class="brand" href="#overview"><span class="brand-mark">鲸</span><div>鲸鲸<span>配置工作台</span></div></a><div class="nav-caption">工作空间</div><nav id="nav"></nav><div class="side-foot"><i class="dot"></i> 局域网本机部署<br><span id="panel-host"></span><button id="logout" class="quiet">退出工作台 ↗</button></div></aside>
+<div class="main-wrap"><header><div class="breadcrumb">鲸鲸 / <span id="crumb">总览</span></div><div class="header-right"><a id="wechat-service" class="badge" href="#account">微信状态读取中</a><span id="service" class="badge">读取中</span><button id="reload" class="quiet">↻ 重新读取</button></div></header>
+<main><div class="page-heading"><div><p class="eyebrow">JINGJING CONTROL ROOM</p><h1 id="page-title">让鲸鲸，更像你熟悉的鲸鲸。</h1><p id="page-desc" class="muted"></p></div><span id="draft-badge" class="badge">已与主机同步</span></div><div id="content"></div></main>
+<footer><div><strong id="save-state">当前配置已载入</strong><span id="save-hint">修改仅保留在页面，确认后才会生效。</span></div><div class="footer-actions"><button id="discard" class="secondary" disabled>撤销修改</button><button id="save" class="primary" disabled>确定保存 <span>↗</span></button></div></footer></div></div>
+<dialog id="confirm"><div class="dialog-content"><p class="eyebrow">CONFIRM CHANGES</p><h2>将这些修改应用到鲸鲸？</h2><p class="muted">保存前会备份当前配置。运行中的机器人将短暂重载，已有聊天记录会保留。</p><div id="change-summary"></div><div class="dialog-actions"><button id="cancel-save" class="secondary">继续编辑</button><button id="confirm-save" class="primary">确定并生效</button></div></div></dialog>
+<div id="toast" role="status" hidden></div><script src="/app.js"></script></body></html>
