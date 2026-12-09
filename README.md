@@ -85,7 +85,11 @@ tools/                运维与探测脚本
 
 ### 2. 安装依赖
 
+**需要 Python 3.12 或更高。** 依赖里 `numpy 2.5` 要求 3.12+、`filelock 4.2` 要求 3.11+，
+用 3.10（Ubuntu 22.04 自带）会在解析阶段直接失败：
+
 ```bash
+python3 -V          # 先确认版本，低于 3.12 请另装
 python3 -m venv .inbound-venv
 . .inbound-venv/bin/activate
 pip install -r requirements-inbound.txt   # 语音转写相关
@@ -93,7 +97,7 @@ pip install -r requirements-voice.txt     # 语音合成相关
 ```
 
 不用语音功能可以跳过这两个依赖，同时把 `config/policy.json` 里的
-`voice_policy.enabled` 设为 `false`。
+`voice_policy.enabled` 设为 `false`。此时只需 `pip install Pillow` 就能跑核心功能与测试。
 
 ### 3. 启动配置面板
 

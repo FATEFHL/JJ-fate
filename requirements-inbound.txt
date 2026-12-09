@@ -1,3 +1,4 @@
+# 需要 Python 3.12+（numpy 2.5 与 filelock 4.2 的下限）
 anyio==4.16.0
 av==15.1.0
 click==8.5.0

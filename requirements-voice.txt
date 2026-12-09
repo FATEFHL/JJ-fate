@@ -1,3 +1,4 @@
+# 需要 Python 3.12+（numpy 2.5 与 filelock 4.2 的下限）
 aiohappyeyeballs==2.7.1
 aiohttp==3.14.5
 aiosignal==1.4.0
