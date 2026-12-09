@@ -168,5 +168,10 @@ with tempfile.TemporaryDirectory() as temp:
         before=panel.revision()
         assert request('GET','/api/config',extra=auth)[0]==200 and before==panel.revision()
         assert request('POST','/api/save',payload(),auth)[0]==200
+        assert request('POST','/api/password',{'current':'wrong','next':'brand-new-pass'},auth)[0]==403
+        assert request('POST','/api/password',{'current':'test-password','next':'short'},auth)[0]==400
+        assert request('POST','/api/password',{'current':'test-password','next':'brand-new-pass'},auth)[0]==200
+        assert request('POST','/api/login',{'password':'test-password'})[0]==401
+        assert request('POST','/api/login',{'password':'brand-new-pass'})[0]==200
         http.shutdown();conn.close()
-print('PASS: inert reads, validation, revision conflicts, save/reload, backup, rollback, upload/delete, secret preservation, login, CSRF, path protection. All config writes isolated; no WeChat sends or model calls.')
+print('PASS: inert reads, validation, revision conflicts, save/reload, backup, rollback, upload/delete, secret preservation, login, password rotation, CSRF, path protection. All config writes isolated; no WeChat sends or model calls.')
