@@ -89,15 +89,17 @@ tools/                运维与探测脚本
 用 3.10（Ubuntu 22.04 自带）会在解析阶段直接失败：
 
 ```bash
-python3 -V          # 先确认版本，低于 3.12 请另装
-python3 -m venv .inbound-venv
-. .inbound-venv/bin/activate
-pip install -r requirements-inbound.txt   # 语音转写相关
-pip install -r requirements-voice.txt     # 语音合成相关
+python3 -V                 # 先确认版本，低于 3.12 请另装
+python3 -m venv .venv
+. .venv/bin/activate
+pip install -r requirements.txt           # 核心：Pillow（图片处理，必须）
+pip install -r requirements-inbound.txt   # 可选：语音转写
+pip install -r requirements-voice.txt     # 可选：语音合成
 ```
 
-不用语音功能可以跳过这两个依赖，同时把 `config/policy.json` 里的
-`voice_policy.enabled` 设为 `false`。此时只需 `pip install Pillow` 就能跑核心功能与测试。
+只跑核心功能时，`requirements.txt` 一个就够。不启用语音就把
+`config/policy.json` 里的 `voice_policy.enabled` 设为 `false`，
+并跳过后两个文件。
 
 ### 3. 启动配置面板
 

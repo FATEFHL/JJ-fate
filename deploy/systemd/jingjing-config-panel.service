@@ -9,7 +9,7 @@ WorkingDirectory=%h/JJ-fate
 # 例如 PANEL_HOST=192.168.1.10；该地址会自动加入允许的 Host 列表。
 Environment=PANEL_HOST=127.0.0.1
 Environment=PANEL_PORT=6180
-ExecStart=/usr/bin/python3 %h/JJ-fate/config-panel/server.py
+ExecStart=%h/JJ-fate/.venv/bin/python %h/JJ-fate/config-panel/server.py
 Restart=on-failure
 RestartSec=5
 UMask=0077

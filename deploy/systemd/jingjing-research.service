@@ -5,7 +5,7 @@ After=network-online.target
 [Service]
 Type=simple
 WorkingDirectory=%h/JJ-fate
-ExecStart=/usr/bin/python3 %h/JJ-fate/research_worker.py
+ExecStart=%h/JJ-fate/.venv/bin/python %h/JJ-fate/research_worker.py
 Restart=on-failure
 RestartSec=5
 UMask=0077
