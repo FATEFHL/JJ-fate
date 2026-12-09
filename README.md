@@ -176,7 +176,7 @@ python3 tests/run_offline.py
 表情包识别、图片意图、群聊决策、配置校验等核心逻辑。
 
 依赖只有两个：Python 侧的 `Pillow`，以及面板测试用的 Node 18+（提供 `node` 即可）。
-没有 Node 时面板的 4 个 JS 测试会被跳过，Python 部分照常运行。
+没有 Node 时面板的 2 个 JS 测试会自动跳过并给出提示，Python 用例照常运行。
 
 ## 说明
 

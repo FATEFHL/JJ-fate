@@ -1,6 +1,7 @@
 """Run reviewed offline regressions, excluding integration probes and legacy scripts."""
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 
@@ -10,8 +11,18 @@ def main():
     tests = sorted((root / 'tests/offline').glob('*.py'))
     tests += sorted((root / 'tests/panel').glob('*.py'))
     commands = [(str(path.relative_to(root)), [sys.executable, str(path)]) for path in tests]
-    commands.append(('tests/panel/test_scope_ui.js', ['node', str(root / 'tests/panel/test_scope_ui.js')]))
-    commands.append(('tests/panel/test_wechat_ui.js', ['node', str(root / 'tests/panel/test_wechat_ui.js')]))
+
+    # Panel UI tests are plain Node scripts; skip them when Node is unavailable
+    # so a Python-only deployment still gets a meaningful result.
+    node = shutil.which('node')
+    js_tests = ['test_scope_ui.js', 'test_wechat_ui.js']
+    if node:
+        commands += [(f'tests/panel/{name}', [node, str(root / 'tests/panel' / name)])
+                     for name in js_tests]
+    else:
+        print(f'未找到 node，跳过 {len(js_tests)} 个面板 JS 测试；'
+              '安装 Node 18+ 后可一并验证。', flush=True)
+
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1')
     failures = []
     for label, command in commands:
